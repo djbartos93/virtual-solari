@@ -1,0 +1,10 @@
+{
+  "id": "weather",
+  "name": "Weather",
+  "type": "weather",
+  "config": {
+    "latitude": 45.46,
+    "longitude": 9.19,
+    "units": "metric"
+  }
+}

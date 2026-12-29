@@ -1,0 +1,15 @@
+{
+  "id": "deploys",
+  "name": "Deploys",
+  "type": "webhook",
+  "config": {
+    "hmacSecret": "${env:SOLARI_SECRET_DEPLOYS}",
+    "mode": "append",
+    "keep": 10,
+    "fields": {
+      "title": "{{repository.name | upper}} {{status}}"
+    },
+    "levelField": "status",
+    "levels": "success=ok,failure=error,*=info"
+  }
+}

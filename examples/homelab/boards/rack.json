@@ -1,0 +1,251 @@
+{
+  "id": "rack",
+  "name": "Rack",
+  "hardware": {
+    "cols": 44,
+    "rows": 14,
+    "charset": "standard",
+    "zones": [
+      {
+        "kind": "label",
+        "row": 0,
+        "col": 0,
+        "cols": 44,
+        "text": "Services",
+        "tone": "accent"
+      },
+      {
+        "kind": "lamp",
+        "row": 1,
+        "col": 43,
+        "rows": 4
+      },
+      {
+        "kind": "label",
+        "row": 5,
+        "col": 0,
+        "cols": 44,
+        "text": "House and power",
+        "tone": "accent"
+      },
+      {
+        "kind": "lamp",
+        "row": 6,
+        "col": 43,
+        "rows": 3
+      },
+      {
+        "kind": "label",
+        "row": 9,
+        "col": 0,
+        "cols": 44,
+        "text": "Agents",
+        "tone": "accent"
+      },
+      {
+        "kind": "words",
+        "row": 10,
+        "col": 36,
+        "rows": 3,
+        "cols": 8,
+        "words": [
+          {
+            "text": "RUNNING",
+            "ink": "info"
+          },
+          {
+            "text": "QUEUED",
+            "ink": "dim"
+          },
+          {
+            "text": "DONE",
+            "ink": "ok"
+          },
+          {
+            "text": "FAILED",
+            "ink": "highlight",
+            "background": "#a3231a"
+          }
+        ]
+      }
+    ]
+  },
+  "appearance": {
+    "finish": "graphite",
+    "title": "Rack",
+    "subtitle": "Room 2"
+  },
+  "motion": {
+    "flapsPerSecond": 18,
+    "stagger": "random"
+  },
+  "hours": {
+    "schedule": {
+      "from": "07:00",
+      "to": "23:30"
+    },
+    "outside": "dim"
+  },
+  "pages": [
+    {
+      "id": "main",
+      "regions": [
+        {
+          "type": "table",
+          "row": 1,
+          "col": 0,
+          "rows": 4,
+          "cols": 44,
+          "source": "checks",
+          "columns": [
+            {
+              "template": "{{title}}",
+              "cols": 26
+            },
+            {
+              "template": "{{latencyMs | suffix: ms}}",
+              "cols": 15,
+              "align": "right",
+              "ink": "dim"
+            },
+            {
+              "template": "{{level}}",
+              "cols": 1,
+              "as": "lamp"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "row": 6,
+          "col": 0,
+          "rows": 2,
+          "cols": 44,
+          "source": "house",
+          "columns": [
+            {
+              "template": "{{title}}",
+              "cols": 26
+            },
+            {
+              "template": "{{state}}{{unit}}",
+              "cols": 15,
+              "align": "right"
+            },
+            {
+              "template": "{{level}}",
+              "cols": 1,
+              "as": "lamp"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "row": 8,
+          "col": 0,
+          "cols": 44,
+          "source": "power",
+          "columns": [
+            {
+              "template": "{{title}}",
+              "cols": 26
+            },
+            {
+              "template": "{{value}}{{unit}}",
+              "cols": 15,
+              "align": "right"
+            },
+            {
+              "template": "{{level}}",
+              "cols": 1,
+              "as": "lamp"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "row": 10,
+          "col": 0,
+          "rows": 3,
+          "cols": 44,
+          "source": "agents",
+          "columns": [
+            {
+              "template": "{{title}}",
+              "cols": 35
+            },
+            {
+              "template": "{{status}}",
+              "cols": 8
+            }
+          ],
+          "emptyText": "ALL QUIET"
+        },
+        {
+          "type": "text",
+          "row": 13,
+          "col": 0,
+          "cols": 35,
+          "source": "deploys",
+          "text": "{{title}}",
+          "ink": "{{level}}",
+          "emptyText": "NO DEPLOYS YET"
+        },
+        {
+          "type": "clock",
+          "row": 13,
+          "col": 39,
+          "cols": 5
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "durationSec": 20,
+      "schedule": {
+        "days": [1, 2, 3, 4, 5],
+        "from": "09:00",
+        "to": "18:00"
+      },
+      "regions": [
+        {
+          "type": "table",
+          "row": 1,
+          "col": 0,
+          "rows": 4,
+          "cols": 43,
+          "source": "issues",
+          "sort": {
+            "by": "priority"
+          },
+          "columns": [
+            {
+              "template": "{{id}}",
+              "cols": 8,
+              "ink": "accent"
+            },
+            {
+              "template": "{{title}}",
+              "cols": 34
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "row": 6,
+          "col": 0,
+          "cols": 43,
+          "source": "maintenance",
+          "text": "{{title}} {{start | date:ddd HH:mm}} {{state}}",
+          "emptyText": "NO MAINTENANCE PLANNED"
+        },
+        {
+          "type": "clock",
+          "row": 13,
+          "col": 39,
+          "cols": 5
+        }
+      ]
+    }
+  ]
+}

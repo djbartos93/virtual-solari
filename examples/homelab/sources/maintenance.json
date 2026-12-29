@@ -1,0 +1,15 @@
+{
+  "id": "maintenance",
+  "name": "Maintenance",
+  "type": "maintenance",
+  "config": {
+    "windows": [
+      {
+        "title": "Hypervisor patches",
+        "days": [3],
+        "time": "23:00",
+        "durationMin": 90
+      }
+    ]
+  }
+}

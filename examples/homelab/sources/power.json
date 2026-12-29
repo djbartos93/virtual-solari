@@ -1,0 +1,19 @@
+{
+  "id": "power",
+  "name": "UPS over MQTT",
+  "type": "mqtt",
+  "config": {
+    "url": "mqtt://mqtt.lan:1883",
+    "username": "solari",
+    "password": "${file:mqtt-password}",
+    "topics": [
+      {
+        "topic": "ups/status",
+        "title": "UPS load",
+        "value": "load",
+        "unit": "%",
+        "levels": ">80=error,>60=warn,*=ok"
+      }
+    ]
+  }
+}

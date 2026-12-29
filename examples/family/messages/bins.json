@@ -1,0 +1,10 @@
+{
+  "id": "bins",
+  "text": "BINS OUT TONIGHT {green}",
+  "boards": ["hallway"],
+  "schedule": {
+    "days": [2],
+    "from": "17:00",
+    "to": "23:00"
+  }
+}

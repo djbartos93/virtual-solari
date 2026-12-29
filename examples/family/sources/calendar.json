@@ -1,0 +1,10 @@
+{
+  "id": "calendar",
+  "name": "Family calendar",
+  "type": "calendar",
+  "refreshSec": 300,
+  "config": {
+    "urls": ["${env:SOLARI_SECRET_FAMILY_CALENDAR}"],
+    "days": 3
+  }
+}

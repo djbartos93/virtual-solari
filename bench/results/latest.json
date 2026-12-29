@@ -1,0 +1,150 @@
+{
+  "machine": "Apple M1 Max",
+  "date": "2026-12-24T23:45:19.296Z",
+  "results": [
+    {
+      "board": "40x10",
+      "screen": "1920x1080",
+      "cpu": "full",
+      "renderer": "webgl2",
+      "fps": 60,
+      "script ms": 0.04,
+      "main thread %": 2,
+      "p95 ms": 16.7,
+      "late %": 0,
+      "setup ms": 27
+    },
+    {
+      "board": "40x10",
+      "screen": "1920x1080",
+      "cpu": "full",
+      "renderer": "canvas2d",
+      "fps": 60,
+      "script ms": 2.11,
+      "main thread %": 21,
+      "p95 ms": 16.7,
+      "late %": 0,
+      "setup ms": 17
+    },
+    {
+      "board": "40x10",
+      "screen": "1920x1080",
+      "cpu": "full",
+      "renderer": "dom",
+      "fps": 6,
+      "script ms": 2.61,
+      "main thread %": 40,
+      "p95 ms": 183.4,
+      "late %": 100,
+      "setup ms": 11
+    },
+    {
+      "board": "80x24",
+      "screen": "1920x1080",
+      "cpu": "full",
+      "renderer": "webgl2",
+      "fps": 60,
+      "script ms": 0.04,
+      "main thread %": 2,
+      "p95 ms": 16.7,
+      "late %": 0,
+      "setup ms": 26
+    },
+    {
+      "board": "80x24",
+      "screen": "1920x1080",
+      "cpu": "full",
+      "renderer": "canvas2d",
+      "fps": 60,
+      "script ms": 8.54,
+      "main thread %": 91,
+      "p95 ms": 16.7,
+      "late %": 0,
+      "setup ms": 23
+    },
+    {
+      "board": "80x24",
+      "screen": "1920x1080",
+      "cpu": "full",
+      "renderer": "dom",
+      "fps": 1,
+      "script ms": 14.65,
+      "main thread %": 136,
+      "p95 ms": 1566.6,
+      "late %": 100,
+      "setup ms": 24
+    },
+    {
+      "board": "80x24",
+      "screen": "3840x2160",
+      "cpu": "full",
+      "renderer": "webgl2",
+      "fps": 60,
+      "script ms": 0.05,
+      "main thread %": 2,
+      "p95 ms": 16.8,
+      "late %": 0,
+      "setup ms": 26
+    },
+    {
+      "board": "80x24",
+      "screen": "3840x2160",
+      "cpu": "full",
+      "renderer": "canvas2d",
+      "fps": 46,
+      "script ms": 13.19,
+      "main thread %": 65,
+      "p95 ms": 33.4,
+      "late %": 28,
+      "setup ms": 27
+    },
+    {
+      "board": "80x24",
+      "screen": "3840x2160",
+      "cpu": "full",
+      "renderer": "dom",
+      "fps": 0,
+      "script ms": 19.7,
+      "main thread %": 131,
+      "p95 ms": 2666.6,
+      "late %": 100,
+      "setup ms": 23
+    },
+    {
+      "board": "80x24",
+      "screen": "1920x1080",
+      "cpu": "6x slower",
+      "renderer": "webgl2",
+      "fps": 60,
+      "script ms": 0.1,
+      "main thread %": 7,
+      "p95 ms": 16.7,
+      "late %": 0,
+      "setup ms": 153
+    },
+    {
+      "board": "80x24",
+      "screen": "1920x1080",
+      "cpu": "6x slower",
+      "renderer": "canvas2d",
+      "fps": 9,
+      "script ms": 68.1,
+      "main thread %": 105,
+      "p95 ms": 116.7,
+      "late %": 100,
+      "setup ms": 216
+    },
+    {
+      "board": "80x24",
+      "screen": "1920x1080",
+      "cpu": "6x slower",
+      "renderer": "dom",
+      "fps": 0,
+      "script ms": 173.4,
+      "main thread %": 482,
+      "p95 ms": 13266.1,
+      "late %": 100,
+      "setup ms": 154
+    }
+  ]
+}

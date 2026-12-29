@@ -1,0 +1,57 @@
+# Build and push the image to your own registry first, and replace the image name below.
+apiVersion: v1
+kind: Secret
+metadata: { name: solari }
+stringData:
+  admin-token: change-me
+  # Used in a source as ${file:home-assistant}
+  home-assistant: change-me
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: solari }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: solari }
+spec:
+  replicas: 1 # State is in one folder and in memory, so run exactly one.
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: solari } }
+  template:
+    metadata: { labels: { app: solari } }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000 }
+      containers:
+        - name: solari
+          image: registry.example.com/virtual-solari:latest
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: TZ, value: Europe/Rome }
+            - name: SOLARI_ADMIN_TOKEN
+              valueFrom: { secretKeyRef: { name: solari, key: admin-token } }
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: secrets, mountPath: /run/secrets, readOnly: true }
+          readinessProbe: { httpGet: { path: /api/v1/health, port: 8080 } }
+          livenessProbe: { httpGet: { path: /api/v1/health, port: 8080 }, periodSeconds: 30 }
+          resources: { requests: { cpu: 20m, memory: 128Mi }, limits: { memory: 384Mi } }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: solari }
+        - name: secrets
+          secret: { secretName: solari }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: solari }
+spec:
+  selector: { app: solari }
+  ports: [{ port: 80, targetPort: 8080 }]

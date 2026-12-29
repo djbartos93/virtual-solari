@@ -1,0 +1,97 @@
+{
+  "id": "hallway",
+  "name": "Hallway",
+  "hardware": {
+    "cols": 32,
+    "rows": 9,
+    "charset": "european"
+  },
+  "appearance": {
+    "finish": "alpine",
+    "frame": "slim",
+    "wear": 0.2
+  },
+  "hours": {
+    "schedule": {
+      "from": "06:30",
+      "to": "22:30"
+    }
+  },
+  "sound": {
+    "enabled": true,
+    "volume": 0.35
+  },
+  "pages": [
+    {
+      "id": "day",
+      "regions": [
+        {
+          "type": "clock",
+          "row": 0,
+          "col": 0,
+          "cols": 24,
+          "format": "ddd D MMMM"
+        },
+        {
+          "type": "clock",
+          "row": 0,
+          "col": 27,
+          "cols": 5,
+          "ink": "accent"
+        },
+        {
+          "type": "table",
+          "row": 2,
+          "col": 0,
+          "rows": 4,
+          "cols": 32,
+          "source": "calendar",
+          "columns": [
+            {
+              "template": "{{start | time:HH:mm}}",
+              "cols": 5
+            },
+            {
+              "template": "{{title}}",
+              "cols": 26
+            }
+          ],
+          "emptyText": "NOTHING PLANNED"
+        },
+        {
+          "type": "text",
+          "row": 7,
+          "col": 0,
+          "cols": 32,
+          "source": "messages",
+          "text": "{{text}}",
+          "ink": "accent"
+        },
+        {
+          "type": "text",
+          "row": 8,
+          "col": 0,
+          "cols": 14,
+          "source": "weather",
+          "where": [
+            {
+              "field": "kind",
+              "value": "now"
+            }
+          ],
+          "text": "{{temperature | round}}° {{condition}}"
+        },
+        {
+          "type": "text",
+          "row": 8,
+          "col": 15,
+          "cols": 17,
+          "source": "countdowns",
+          "text": "{{title}} {{days}}",
+          "align": "right",
+          "ink": "dim"
+        }
+      ]
+    }
+  ]
+}

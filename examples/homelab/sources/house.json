@@ -1,0 +1,21 @@
+{
+  "id": "house",
+  "name": "Home Assistant",
+  "type": "home-assistant",
+  "config": {
+    "url": "http://homeassistant.lan:8123",
+    "token": "${env:SOLARI_SECRET_HOME_ASSISTANT}",
+    "entities": [
+      {
+        "id": "lock.front_door",
+        "title": "Front door",
+        "levels": "locked=ok,*=warn"
+      },
+      {
+        "id": "sensor.rack_temperature",
+        "title": "Rack",
+        "levels": ">35=error,>30=warn,*=ok"
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+:root {
+  color-scheme: dark;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  background: #0d0e0f;
+  color: #ece6d7;
+}
+
+html,
+body,
+main {
+  height: 100%;
+  margin: 0;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage.idle {
+  cursor: none;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+}
+
+.notice {
+  position: absolute;
+  inset: auto auto 1.4rem 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem 0.55rem 0.85rem;
+  border-radius: 3px;
+  background: #0c0d0eee;
+  box-shadow:
+    0 0 0 1px #ffffff1f,
+    0 6px 24px #000a;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+.notice::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #ffab1f;
+  box-shadow: 0 0 10px #ffab1f99;
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+.identify {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #0c0d0ee6;
+  font-size: clamp(2rem, 9vw, 9rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.identify small {
+  display: block;
+  font-size: 0.32em;
+  font-weight: 500;
+  color: #b9b4a6;
+}
+
+.sound {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  padding: 0.55rem 1rem 0.6rem;
+  border: 0;
+  border-radius: 3px;
+  background: #f5bd1f;
+  color: #17150f;
+  font:
+    600 1.15rem "Barlow Condensed",
+    sans-serif;
+  cursor: pointer;
+}
+
+.sound:focus-visible,
+.list a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.list {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: clamp(1.2rem, 4vw, 3.5rem);
+}
+
+.list h1 {
+  margin: 0 0 1.6rem;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.list ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.8rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.list .shot {
+  aspect-ratio: 16 / 9;
+  background: #1b1c1e;
+}
+
+.list strong {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.list a:hover strong {
+  color: #f5bd1f;
+}
+
+.list p {
+  margin: 0;
+  max-width: 34rem;
+  color: #b9b4a6;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}

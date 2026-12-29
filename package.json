@@ -1,0 +1,39 @@
+{
+  "name": "virtual-solari",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted information board that behaves like an electromechanical split-flap display",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w @solari/display && npm run build -w @solari/admin && npm run build -w @solari/server",
+    "start": "node apps/server/dist/main.mjs",
+    "demo": "npm run build && SOLARI_AUTH=off SOLARI_HOST=127.0.0.1 SOLARI_SEED=demo node apps/server/dist/main.mjs",
+    "test": "vitest run",
+    "test:e2e": "node --test --test-reporter=spec e2e/*.test.mjs",
+    "bench": "node bench/run.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "aedes": "^2.2.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

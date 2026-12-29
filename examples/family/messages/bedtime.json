@@ -1,0 +1,11 @@
+{
+  "id": "bedtime",
+  "text": "BRUSH YOUR TEETH",
+  "mode": "takeover",
+  "boards": ["hallway"],
+  "durationSec": 30,
+  "schedule": {
+    "from": "20:00",
+    "to": "20:01"
+  }
+}

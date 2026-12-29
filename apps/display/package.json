@@ -1,0 +1,15 @@
+{
+  "name": "@solari/display",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@solari/core": "^0.1.0",
+    "@solari/flap": "^0.1.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "checks",
+  "name": "Service checks",
+  "type": "uptime",
+  "refreshSec": 20,
+  "config": {
+    "targets": [
+      {
+        "title": "Router",
+        "url": "tcp://192.168.1.1:443"
+      },
+      {
+        "title": "NAS",
+        "url": "https://nas.lan/",
+        "slowMs": 600
+      },
+      {
+        "title": "Git",
+        "url": "https://git.lan/",
+        "expect": 200
+      },
+      {
+        "title": "DNS",
+        "url": "tcp://192.168.1.2:53"
+      }
+    ]
+  }
+}

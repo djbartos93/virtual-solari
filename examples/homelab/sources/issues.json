@@ -1,0 +1,10 @@
+{
+  "id": "issues",
+  "name": "Linear",
+  "type": "linear",
+  "config": {
+    "apiKey": "${env:SOLARI_SECRET_LINEAR}",
+    "team": "LAB",
+    "webhookSecret": "${env:SOLARI_SECRET_LINEAR_WEBHOOK}"
+  }
+}

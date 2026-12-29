@@ -1,0 +1,10 @@
+{
+  "id": "agents",
+  "name": "Agent swarm",
+  "type": "agent-swarm",
+  "refreshSec": 10,
+  "config": {
+    "url": "http://swarm.lan:3013",
+    "apiKey": "${env:SOLARI_SECRET_SWARM}"
+  }
+}
